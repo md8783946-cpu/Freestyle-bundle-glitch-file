@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freestyle Bundle Glitch File</title>
+    <style>
+        :root {
+            --primary-color: #0d0d0d;
+            --secondary-color: #1a1a1a;
+            --accent-color: #00ffcc;
+            --text-color: #ffffff;
+            --glow-color: rgba(0, 255, 204, 0.7);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .header {
+            background-color: var(--secondary-color);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+        }
+
+        .main-content {
+            display: flex;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        .left-panel {
+            width: 300px;
+            background-color: var(--secondary-color);
+            padding: 15px;
+            overflow-y: auto;
+            border-right: 1px solid var(--accent-color);
+        }
+
+        .right-panel {
+            flex-grow: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .character-preview {
+            width: 300px;
+            height: 400px;
+            background-color: #2a2a2a;
+            border: 2px dashed var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .character-model {
+            width: 100%;
+            height: 100%;
+            background-image: url('https://via.placeholder.com/300x400.png?text=Character');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: all 0.3s ease;
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 20px 5px var(--glow-color);
+        }
+        
+        .rgb-glitch {
+            animation: glitch 1s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+
+        .category-title {
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .bundle-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .bundle-item {
+            background-color: var(--primary-color);
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .bundle-item:hover {
+            background-color: #2a2a2a;
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+
+        .bundle-thumbnail {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+            background-color: #3a3a3a;
+            border-radius: 5px;
+        }
+        
+        .bundle-details {
+            flex-grow: 1;
+        }
+
+        .bundle-name {
+            font-weight: bold;
+        }
+
+        .bundle-rarity {
+            font-size: 0.8em;
+            color: #aaa;
+        }
+
+        .neon-button {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 10px 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            margin: 5px;
+        }
+
+        .neon-button:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+
+        .disclaimer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .disclaimer-box {
+            background-color: var(--secondary-color);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            border: 2px solid var(--accent-color);
+        }
+
+        #floating-menu {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="disclaimer-overlay" id="disclaimer">
+        <div class="disclaimer-box">
+            <h2>Disclaimer</h2>
+            <p>This app is for visual customization & preview purposes only. It does not modify or interfere with Free Fire game files.</p>
+            <button class="neon-button" onclick="acceptDisclaimer()">I Understand</button>
+        </div>
+    </div>
+
+    <div class="container" style="display: none;">
+        <div class="header">
+            <h1>Freestyle Bundle Glitch File</h1>
+        </div>
+        <div class="main-content">
+            <div class="left-panel">
+                <h3 class="category-title">Characters</h3>
+                <select id="character-select" class="neon-button" style="width: 100%;">
+                    <option>Character 1</option>
+                    <option>Character 2</option>
+                    <option>Character 3</option>
+                </select>
+
+                <h3 class="category-title">Freestyle Bundles</h3>
+                <div id="bundle-library"></div>
+                
+                <h3 class="category-title">Custom Presets</h3>
+                <div id="custom-presets"></div>
+                <input type="text" id="preset-name" placeholder="Preset Name" style="width: calc(100% - 24px); margin-top: 10px;" class="neon-button">
+                <button class="neon-button" onclick="savePreset()">Save Preset</button>
+
+            </div>
+            <div class="right-panel">
+                <div class="character-preview">
+                    <div class="character-model" id="character-model"></div>
+                </div>
+                <div>
+                    <button class="neon-button" onclick="toggleGlow()">Glow Effect</button>
+                    <button class="neon-button" onclick="toggleGlitch()">RGB Glitch</button>
+                    <button class="neon-button" onclick="applySimulation()">Apply (Simulate)</button>
+                </div>
+                <div style="margin-top: 20px;">
+                     <h3 class="category-title">Extra Tools</h3>
+                     <label for="sensitivity">Sensitivity:</label>
+                     <input type="range" id="sensitivity" name="sensitivity" min="0" max="100" class="neon-button">
+                     <button class="neon-button" onclick="previewEmote()">Preview Emote</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="floating-menu">
+        <button class="neon-button" onclick="openMenu()">Menu</button>
+    </div>
+
+    <script>
+        // --- Logic Architecture ---
+
+        // Offline Bundle Database (Simulated)
+        const bundleDatabase = {
+            "Rare": [
+                { name: "Arctic Blue", rarity: "Rare", season: 5, thumbnail: 'https://via.placeholder.com/40' },
+                { name: "Crimson Red", rarity: "Rare", season: 6, thumbnail: 'https://via.placeholder.com/40' }
+            ],
+            "Legendary": [
+                { name: "Cobra", rarity: "Legendary", season: 20, thumbnail: 'https://via.placeholder.com/40' },
+                { name: "Dragon", rarity: "Legendary", season: 15, thumbnail: 'https://via.placeholder.com/40' }
+            ],
+            "Freestyle": [
+                { name: "Street Boy", rarity: "Freestyle", season: 18, thumbnail: 'https://via.placeholder.com/40' },
+                { name: "Hip Hop", rarity: "Freestyle", season: 2, thumbnail: 'https://via.placeholder.com/40' }
+            ]
+        };
+
+        let customPresets = [];
+        let currentOutfit = {};
+
+        // --- Feature Flow & UI Logic ---
+
+        document.addEventListener("DOMContentLoaded", function() {
+            populateBundleLibrary();
+        });
+
+        function acceptDisclaimer() {
+            document.getElementById('disclaimer').style.display = 'none';
+            document.querySelector('.container').style.display = 'flex';
+        }
+
+        function populateBundleLibrary() {
+            const library = document.getElementById('bundle-library');
+            library.innerHTML = '';
+            for (const category in bundleDatabase) {
+                let categoryHtml = `<h4 class="category-title">${category}</h4><ul class="bundle-list">`;
+                bundleDatabase[category].forEach(bundle => {
+                    categoryHtml += `
+                        <li class="bundle-item" onclick="applyBundle('${bundle.name}')">
+                            <img src="${bundle.thumbnail}" class="bundle-thumbnail">
+                            <div class="bundle-details">
+                                <div class="bundle-name">${bundle.name}</div>
+                                <div class="bundle-rarity">${bundle.rarity} - Season ${bundle.season}</div>
+                            </div>
+                        </li>
+                    `;
+                });
+                categoryHtml += '</ul>';
+                library.innerHTML += categoryHtml;
+            }
+        }
+        
+        function applyBundle(bundleName) {
+            console.log(`Applying bundle: ${bundleName}`);
+            // In a real app, this would change the 3D model's textures/meshes
+            document.getElementById('character-model').style.backgroundImage = `url('https://via.placeholder.com/300x400.png?text=${bundleName}')`;
+            currentOutfit = { name: bundleName };
+        }
+
+        function toggleGlow() {
+            document.getElementById('character-model').classList.toggle('glow-effect');
+        }
+
+        function toggleGlitch() {
+            document.getElementById('character-model').classList.toggle('rgb-glitch');
+        }
+        
+        function applySimulation() {
+            alert("Success! Visuals applied in simulation mode.");
+        }
+        
+        function savePreset() {
+            const presetName = document.getElementById('preset-name').value;
+            if (presetName && currentOutfit.name) {
+                customPresets.push({ name: presetName, outfit: currentOutfit });
+                updatePresetsList();
+                document.getElementById('preset-name').value = '';
+            } else {
+                alert("Please apply a bundle and enter a preset name.");
+            }
+        }
+        
+        function updatePresetsList() {
+            const presetsDiv = document.getElementById('custom-presets');
+            presetsDiv.innerHTML = '';
+            customPresets.forEach(preset => {
+                presetsDiv.innerHTML += `<div class="bundle-item" onclick="applyBundle('${preset.outfit.name}')">${preset.name}</div>`;
+            });
+        }
+        
+        function previewEmote() {
+            alert("Playing a sample emote animation!");
+            // In a real app, this would trigger a 3D animation
+        }
+        
+        function openMenu() {
+            alert("Floating menu opened!");
+        }
+
+    </script>
+</body>
+</html>
